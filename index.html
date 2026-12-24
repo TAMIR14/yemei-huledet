@@ -219,7 +219,7 @@ const AGES = {1:'1', 2:'2', 3:'3', 4:'4', 5:'5', 6:'6'};
 // בלי גיל לא ממשיכים בשאלות. מגיל 5 רק סגירת כל המקום
 const blocked = () => !state.age;
 const isOlder = () => Number(state.age)>=5;
-const state = {age:'1', day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
+const state = {age:null, day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
 
 const known = v => v!==null && v!=='unknown';
 const roomOnly = () => state.venue==='roomonly';
@@ -327,9 +327,15 @@ function skipRest(on){
   for(let n=$('fullQuestions').nextElementSibling; n && n.id!=='memories'; n=n.nextElementSibling) n.classList.toggle('skip',on);
 }
 
+function lock(on){
+  for(const id of ['venueBlock','fullQuestions']) $(id).inert=on;
+  for(let n=$('fullQuestions').nextElementSibling; n && n.id!=='memories'; n=n.nextElementSibling) n.inert=on;
+}
+
 function render(){
   $('smallBox').hidden = !tooSmall();
-  skipRest(tooSmall() || blocked());
+  skipRest(tooSmall());
+  lock(blocked());
   chips('days', DAYS, state.day, k=>state.day=k);
   $('dayMissing').hidden = state.day!==null;
   $('dayNote').hidden = state.day!=='unknown';
@@ -339,7 +345,6 @@ function render(){
     if(isOlder()) state.venue='whole';
   });
   chips('venue', isOlder() ? {whole:VENUES.whole} : VENUES, state.venue, k=>{ state.venue=k; state.picked=null; });
-  $('venueBlock').hidden = blocked();
   $('ageNote').hidden = !isOlder();
 
   const n = known(state.kids), pack=current();
@@ -367,15 +372,14 @@ function render(){
       $('extrasDone').hidden = !state.extras.size;
   }
 
-  $('fullQuestions').hidden = blocked() || roomOnly();
+  $('fullQuestions').hidden = roomOnly();
   $('matchTitle').textContent = roomOnly()?'החדר שלכם':'החבילה שמתאימה לכם';
   // שדה התאריך נשאר זמין גם כשהשאלות מוסתרות
   roomOnly() ? $('name').after($('date')) : $('dayMissing').before($('date'));
   $('result').hidden = !ready();
   $('waiting').hidden = ready();
-  if(blocked()){ $('barTotal').textContent='בן כמה החוגג/ת?'; rail(); return; }
   if(tooSmall()){ $('barTotal').textContent='נתאים לכם מסלול בטלפון'; rail(); return; }
-  if(!ready()){ $('barTotal').textContent=!state.venue?'בחרו איזו חגיגה תרצו':state.day===null?'נא לבחור יום':'כמה שאלות קצרות ויש מחיר'; $('waiting').textContent=state.day===null?'נא לבחור יום':'ענו על השאלות למעלה, ונציג לכם את החבילה המתאימה והמחיר.'; rail(); return; }
+  if(!ready()){ $('barTotal').textContent=blocked()?'בן כמה החוגג/ת?':!state.venue?'בחרו איזו חגיגה תרצו':state.day===null?'נא לבחור יום':'כמה שאלות קצרות ויש מחיר'; $('waiting').textContent=state.day===null?'נא לבחור יום':'ענו על השאלות למעלה, ונציג לכם את החבילה המתאימה והמחיר.'; rail(); return; }
 
 
   const r=calc(pack), total=r.base===null?null:r.base+r.min;
