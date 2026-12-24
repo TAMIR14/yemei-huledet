@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מחשבון ימי הולדת | הברדקיה</title>
+<title>ימי הולדת בברדקיה</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="מחשבון ימי הולדת | הברדקיה">
+<meta property="og:title" content="ימי הולדת בברדקיה">
 <meta property="og:description" content="תוך 3 דקות יש לך הצעת מחיר 🎈">
 <meta property="og:url" content="https://tamir14.github.io/yemei-huledet/">
-<meta property="og:image" content="https://tamir14.github.io/yemei-huledet/preview.jpg">
+<meta property="og:image" content="https://tamir14.github.io/yemei-huledet/preview2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="claude:search" content="מחשבון מחיר ליום הולדת במשחקיית הברדקיה. עונים על כמה שאלות, מקבלים חבילה מתאימה והצעת מחיר ושולחים אותה בוואטסאפ.">
+<meta name="claude:search" content="הצעת מחיר ליום הולדת במשחקיית הברדקיה. עונים על כמה שאלות, מקבלים חבילה מתאימה והצעת מחיר ושולחים אותה בוואטסאפ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Secular+One&family=Varela+Round&display=swap">
 <style>
@@ -90,6 +90,7 @@
   #sheetText{white-space:pre-wrap;max-height:40vh;overflow:auto;background:var(--soft);border-radius:12px;padding:10px;font-size:.9rem}
   #sheetGo{text-decoration:none;color:#fff;background:var(--wa);border-color:var(--wa)}
   .must{color:var(--red);font-weight:700;text-align:center;margin-top:6px}
+  .skip{display:none!important}
 </style>
 </head>
 <body>
@@ -97,7 +98,7 @@
 <main>
   <p class="promise">⏱️ תוך 3 דקות יש לך הצעת מחיר</p>
   <div class="logo"><img src="logo.png" alt="הברדקיה"></div>
-  <h1>מחשבון ימי הולדת!</h1>
+  <h1>ימי הולדת בברדקיה!</h1>
   <p class="sub">דגניה 6, פתח תקווה<br>מספרים לנו מה צריך, ואנחנו מתאימים לכם חגיגה.</p>
 
   <div class="layout">
@@ -114,10 +115,11 @@
       <div class="step"><button type="button" data-k="kids" data-d="1" aria-label="עוד ילד">+</button><output id="kids"></output><button type="button" data-k="kids" data-d="-1" aria-label="פחות ילד">−</button></div>
     </div>
     <div class="chips" id="kidsUnknown"></div>
+    <div id="smallBox" hidden><div class="note">לקבוצה של עד 6 ילדים נתאים לכם מסלול בטלפון.</div><button type="button" class="cta close" id="smallSend">שלחו לנו ונחזור אליכם</button></div>
     <label class="row" id="reserveRow"><div><b>שריון מראש ל-5 ילדים נוספים</b><small>190 ₪ במקום 245 ₪. משולם גם אם הגיעו פחות.</small></div><input type="checkbox" id="reserve"></label>
     <div class="note">המתחם ויום ההולדת מיועדים לגילאי 0–6. בסגירת אירוע פרטי (כל המקום) אפשר להכניס גם ילדים גדולים יותר, בתיאום מראש.</div>
     <div class="note" id="bigNote">מעל 45 ילדים צריך לתאם עם נציג.</div>
-    <div class="row"><div><b>חוגגים נוספים</b><small>חוגג שני: 200 ₪. מהשלישי: 100 ₪ לכל אחד.</small><small id="moreCost" aria-live="polite"></small></div>
+    <div class="row" id="moreRow"><div><b>חוגגים נוספים</b><small>חוגג שני: 200 ₪. מהשלישי: 100 ₪ לכל אחד.</small><small id="moreCost" aria-live="polite"></small></div>
       <div class="step"><button type="button" data-k="more" data-d="1" aria-label="עוד חוגג">+</button><output id="more"></output><button type="button" data-k="more" data-d="-1" aria-label="פחות חוגג">−</button></div></div>
 
     <h2>מתי חוגגים?</h2>
@@ -176,7 +178,7 @@
   <p id="sheetLead"></p>
   <div id="sheetText"></div>
   <a class="cta" id="sheetGo" target="_blank" rel="noopener">פתחו בוואטסאפ ולחצו "שליחה"</a>
-  <button type="button" class="cta" id="sheetClose">חזרה למחשבון</button>
+  <button type="button" class="cta" id="sheetClose">חזרה</button>
 </div></div>
 
 <footer>
@@ -195,8 +197,6 @@ const DAYS = {week:'ראשון–שישי', end:'שבת / חג', unknown:'לא �
 const VENUES = {room:'חדר יום הולדת VIP\n(המקום פתוח לקהל הרחב)', whole:'סוגרים את כל המקום\nרק האורחים שלכם', roomonly:'חדר בלבד\n(לא מעוניין במשחקייה)', unknown:'לא יודע'};
 const REASONS = {price:'המחיר גבוה לי', date:'התאריך', compare:'משווים מקומות', think:'עוד מתלבטים', other:'משהו אחר'};
 const PACKS = {
-  mini:{name:'אינטימית מצומצמת', included:7, deposit:600, items:[
-    '3 שעות בחדר יום הולדת VIP ובמשחקייה','עד 7 ילדים','מים ופטל חופשי','קשת בלונים לטקס העוגה','הזמנה דיגיטלית ממותגת']},
   intimate:{name:'חגיגה אינטימית', included:15, deposit:600, items:[
     '3 שעות בחדר יום הולדת VIP ובמשחקייה','עד 15 ילדים','מים ופטל חופשי','קשת בלונים לטקס העוגה','הזמנה דיגיטלית ממותגת']},
   deal:{name:'דיל יום הולדת', included:30, deposit:800, items:[
@@ -211,15 +211,15 @@ const state = {day:null, kids:null, venue:null, extrasDone:false, picked:null, m
 
 const known = v => v!==null && v!=='unknown';
 const roomOnly = () => state.venue==='roomonly';
-const ready = () => roomOnly() || state.day!==null && known(state.kids) && known(state.venue) && state.extrasDone;
-const canPickExtras = () => roomOnly() || known(state.kids) && known(state.venue);
-// חדר VIP: החבילה הגדולה ביותר שמספר המוזמנים כבר מילא, ומעליה 49 ₪ לכל ילד
-// עד 14 מצומצמת, 15–29 אינטימית, 30 ומעלה דיל
+const ready = () => !tooSmall() && (roomOnly() || state.day!==null && known(state.kids) && known(state.venue) && state.extrasDone);
+const canPickExtras = () => !tooSmall() && (roomOnly() || known(state.kids) && known(state.venue));
+// חדר VIP: עד SMALL ילדים נציג מתאים מסלול בטלפון, עד 29 אינטימית, 30 ומעלה דיל
+const SMALL = 6;
+const tooSmall = () => state.venue==='room' && typeof state.kids==='number' && state.kids<=SMALL;
 const recommended = () => {
   if(state.venue==='whole') return 'private';
   if(state.venue==='roomonly') return 'roomonly';
-  const n = known(state.kids) ? state.kids : 0;
-  return n>=30 ? 'deal' : n>=15 ? 'intimate' : 'mini';
+  return known(state.kids) && state.kids>=30 ? 'deal' : 'intimate';
 };
 // אפשרויות נוספות: בחדר VIP רק שדרוגים, בלי חבילה קטנה יותר מהמומלצת
 const alternative = k => k!=='roomonly' && (state.venue!=='room' || PACKS[k].included>=PACKS[recommended()].included);
@@ -230,7 +230,6 @@ const current = () => state.picked || recommended();
 function basePrice(pack, day){
   const weekend = day==='end';
   if(pack==='roomonly') return 1000;
-  if(pack==='mini') return 999;
   if(pack==='intimate') return weekend?1950:1600;
   if(pack==='deal') return weekend?3100:2750;
   return 3300;
@@ -310,7 +309,15 @@ function kidsInfo(){
   return PACKS[pack].name+': '+inc+' ילדים כלולים, ועוד '+over+' × 49 ₪ = '+nis(over*49)+' תוספת.';
 }
 
+// מסתירים את כל מה שאחרי שאלת הילדים
+function skipRest(on){
+  for(let n=$('moreRow'); n; n=n.nextElementSibling) n.classList.toggle('skip',on);
+  for(let n=$('fullQuestions').nextElementSibling; n && n.id!=='memories'; n=n.nextElementSibling) n.classList.toggle('skip',on);
+}
+
 function render(){
+  $('smallBox').hidden = !tooSmall();
+  skipRest(tooSmall());
   chips('days', DAYS, state.day, k=>state.day=k);
   $('dayMissing').hidden = state.day!==null;
   $('dayNote').hidden = state.day!=='unknown';
@@ -348,6 +355,7 @@ function render(){
   roomOnly() ? $('name').after($('date')) : $('dayMissing').before($('date'));
   $('result').hidden = !ready();
   $('waiting').hidden = ready();
+  if(tooSmall()){ $('barTotal').textContent='נתאים לכם מסלול בטלפון'; rail(); return; }
   if(!ready()){ $('barTotal').textContent=!state.venue?'בחרו איזו חגיגה תרצו':state.day===null?'נא לבחור יום':'כמה שאלות קצרות ויש מחיר'; $('waiting').textContent=state.day===null?'נא לבחור יום':'ענו על השאלות למעלה, ונציג לכם את החבילה המתאימה והמחיר.'; rail(); return; }
 
 
@@ -391,7 +399,7 @@ function objection(){
     if(state.day==='end' && !roomOnly()){ const w=calc(pack,'week'); if(w.base<r.base)
       offer('לחגוג בראשון–שישי: חוסכים '+nis(r.base-w.base), ()=>state.day='week'); }
     if(state.extras.size) offer('להסיר את התוספות', ()=>state.extras.clear());
-    if(!roomOnly() && !box.querySelector('button')) say('זו כבר האפשרות המשתלמת ביותר במחשבון. שלחו לנו ונחזור אליכם.');
+    if(!roomOnly() && !box.querySelector('button')) say('זו כבר האפשרות המשתלמת ביותר. שלחו לנו ונחזור אליכם.');
   }
   if(state.reason==='date') say('כתבו למעלה תאריך או טווח תאריכים, ונציג יחזור אליכם עם מה שפנוי.');
   if(state.reason==='compare') say(roomOnly()?'החדר שלכם ל-3 שעות מלאות.':'כשמשווים, כדאי לבדוק: 3 שעות מלאות, מתחם לגילאי 0–6 עם טרמפולינות, בריכת ספוגים ונינג׳ה, והזמנה דיגיטלית ממותגת לחוגג.');
@@ -402,19 +410,33 @@ function objection(){
 const OPENING = {
   rep:'היי, אשמח שנציג יתקשר אליי לגבי יום הולדת 🎈',
   unknown:'היי, אני עוד לא בטוח בפרטים של יום ההולדת. אשמח שנציג יתקשר אליי 🎈',
+  small:'היי, אשמח שנציג יתאים לי חגיגה בטלפון 🎈',
   close:'היי, אנחנו מעוניינים לסגור יום הולדת! 🎉 אשמח שנציג יתקשר אליי',
   quote:'הצעת המחיר שלי ליום הולדת בברדקיה 🎈',
   no:'היי, ראינו את ההצעה ליום הולדת ואנחנו לא סוגרים כרגע'
 };
 function message(type){
   const out=[OPENING[type]];
-  const name=$('name').value.trim(), date=$('date').value.trim();
   if(type==='no' && state.reason) out.push('הסיבה: '+REASONS[state.reason]);
-  if(name) out.push('שם: '+name);
-  if(date) out.push('תאריך: '+date);
-  if(state.day && !roomOnly()) out.push('מתי: '+DAYS[state.day]+(state.day==='unknown'?' (המחיר לפי ראשון–שישי)':''));
-  if(state.kids!==null && !roomOnly()) out.push('ילדים: '+(state.kids==='unknown'?'לא יודע':state.kids));
+  const name=$('name').value.trim(), date=$('date').value.trim();
+  const field=(label,value)=>{ if(value) out.push(label+': '+value); };
+  out.push('', 'מה שמילאתי:');
+  field('שם', name);
+  field('סוג חגיגה', state.venue && VENUES[state.venue].replace('\n',' '));
+  if(!roomOnly()){
+    field('ילדים מוזמנים', state.kids===null?'':state.kids==='unknown'?'לא יודע':String(state.kids));
+    if(!tooSmall()){
+      field('חוגגים נוספים', state.more?String(state.more):'');
+      field('מתי', state.day && DAYS[state.day]+(state.day==='unknown'?' (המחיר לפי ראשון–שישי)':''));
+    }
+  }
+  field('תאריך', date);
+  if(!tooSmall()){
+    const picked=extrasFor(current()).filter(e=>state.extras.has(e.id)).map(e=>e.name);
+    field('תוספות', picked.length?picked.join(', '):state.extrasDone?'בלי תוספות':'');
+  }
   if(!ready()) return out.join('\n');
+  out.push('');
   const pack=current(), r=calc(pack);
   out.push('חבילה: '+PACKS[pack].name);
   if(type==='quote') out.push('', 'מה כלול בחבילה:', ...PACKS[pack].items.map(i=>'✔ '+i), '');
@@ -443,7 +465,8 @@ function rail(){
   }
   const steps = roomOnly() ? [['חגיגה','venue'],['תוספות','extrasDone'],['הצעה','summary']] : STEPS;
   if(roomOnly()) now = $('summary').getBoundingClientRect().top<innerHeight*.55 ? 2 : 1;
-  $('rail').replaceChildren(...steps.map(([label,id],i)=>{
+  if(tooSmall()) now = 1;
+  $('rail').replaceChildren(...(tooSmall()?STEPS.slice(0,2):steps).map(([label,id],i)=>{
     const done=i<now;
     const b=btn(done?'done':i===now?'now':'', '', ()=>{ const t=$(id); if(!t.closest('[hidden]')) t.scrollIntoView({behavior:'smooth',block:'center'}); else $('extrasWait').scrollIntoView({behavior:'smooth',block:'center'}); });
     b.append(el('i','',done?'✓':String(i+1)), el('span','',label));
@@ -452,7 +475,7 @@ function rail(){
 }
 
 document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.k, d=Number(b.dataset.d), before=state.more;
+  const k=b.dataset.k, d=Number(b.dataset.d), before=state.more, wasSmall=tooSmall();
   if(k==='more') state.more=Math.min(3,Math.max(0,state.more+d));
   else {
     state.kids = known(state.kids) ? Math.min(60,Math.max(1,state.kids+d)) : state.venue==='whole' ? 30 : 7;
@@ -460,6 +483,7 @@ document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
     if(state.kids<=30) state.reserve=false;
   }
   render();
+  if(tooSmall() && !wasSmall) openWhatsApp('small');
   // הקפצה של התוספת באותה שורה
   const added = d!==1 ? 0 : k==='more' ? moreCost(state.more)-moreCost(before) : state.venue!=='room' && state.kids>PACKS[current()].included ? 49 : 0;
   if(added){
@@ -470,6 +494,7 @@ $('reserve').onchange=e=>{ state.reserve=e.target.checked; render(); };
 function showMatch(){ state.extrasDone=true; render(); $(ready()?'matchTitle':'days').scrollIntoView({behavior:'smooth'}); }
 $('extrasDone').onclick=showMatch;
 $('noExtras').onclick=()=>{ state.extras.clear(); showMatch(); };
+$('smallSend').onclick=()=>openWhatsApp('small');
 $('send').onclick=()=>openWhatsApp('quote');
 $('close').onclick=()=>openWhatsApp('close');
 $('no').onclick=()=>{ $('objection').hidden=false; objection(); $('objection').scrollIntoView({behavior:'smooth',block:'center'}); };
