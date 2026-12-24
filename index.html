@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מחשבון ימי הולדת | הברדקיה</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="מחשבון ימי הולדת | הברדקיה">
+<meta property="og:description" content="תוך 3 דקות יש לך הצעת מחיר 🎈">
+<meta property="og:url" content="https://tamir14.github.io/yemei-huledet/">
+<meta property="og:image" content="https://tamir14.github.io/yemei-huledet/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="claude:search" content="מחשבון מחיר ליום הולדת במשחקיית הברדקיה. עונים על כמה שאלות, מקבלים חבילה מתאימה והצעת מחיר ושולחים אותה בוואטסאפ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Secular+One&family=Varela+Round&display=swap">
+<style>
+  :root{--ink:#5b4763;--bg:#fdf9ed;--card:#fff;--line:#eadfce;--accent:#b36b00;--soft:#f3ecf4;--lilac:#b7a8d6;--wa:#128c4b;--red:#c62f2f}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;font-family:"Varela Round","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:130px}
+  main{max-width:480px;margin:0 auto;padding:16px}
+  button{font:inherit;color:inherit;cursor:pointer}
+  h1,h2,h3{font-family:"Secular One","Segoe UI",sans-serif;font-weight:400}
+  h1{font-family:"Rubik Dirt","Secular One",sans-serif;text-align:center;font-size:2rem;line-height:1.2;margin:6px 0 4px}
+  h2{font-size:1.2rem;margin:24px 0 10px;text-align:center;scroll-margin-top:12px}
+  h2::before,h2::after{content:" | ";color:#f5a691}
+  h3{font-size:1.05rem;margin:14px 0 8px}
+  .sub{text-align:center;margin:0 0 16px}
+  .bunting{max-width:480px;margin:0 auto;aspect-ratio:960/265;background:url(bunting.png) center/100% 100% no-repeat}
+  .cake{width:170px;aspect-ratio:160/340;margin:18px auto 0;background:url(cake.png) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .logo{position:relative;width:234px;height:114px;overflow:hidden;margin:0 auto}
+  .logo img{position:absolute;width:480px;left:-126px;top:-108px}
+  .promise{text-align:center;font-family:"Secular One","Segoe UI",sans-serif;background:var(--card);border:2px dashed var(--lilac);border-radius:30px;padding:9px 12px;margin:0 0 6px}
+  .layout{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start}
+  #rail{position:sticky;top:12px;display:flex;flex-direction:column;padding-top:24px}
+  #rail button{position:relative;border:0;background:none;padding:0 0 18px;display:flex;flex-direction:column;align-items:center;font-size:.66rem;line-height:1.2;gap:3px}
+  #rail button:not(:last-child)::after{content:"";position:absolute;top:28px;bottom:2px;width:3px;border-radius:2px;background:var(--line)}
+  #rail button.done::after{background:var(--lilac)}
+  #rail i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.85rem}
+  #rail span{position:relative;z-index:1;background:var(--bg);border-radius:4px}
+  #rail .done i{background:var(--lilac);border-color:var(--lilac);color:#fff}
+  #rail .now i{border-color:var(--ink);background:var(--ink);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:1;min-width:56px;padding:10px 6px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+  .chip.dk{border-style:dashed}
+  #reasons .chip,#venue .chip{flex:1 1 40%}
+  #venue .chip{white-space:pre-line}
+  #venue .chip::first-line{font-weight:700}
+  #venue .chip{flex-basis:100%}
+  .on{border-color:var(--ink)!important;background:var(--soft)!important;font-weight:700}
+  .row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .row small{display:block;font-weight:400;opacity:.85}
+  .row input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
+  .step{display:flex;align-items:center;gap:8px;flex:none}
+  .step button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.3rem;line-height:1}
+  .step output{min-width:26px;text-align:center;font-weight:700;font-size:1.15rem}
+  #extraCost,#moreCost{color:var(--accent);font-weight:700}
+  .pop{position:absolute;left:66px;top:6px;color:var(--accent);font-weight:700;font-size:1.25rem;pointer-events:none;animation:pop 1s ease-out forwards}
+  @keyframes pop{from{opacity:1;transform:translateY(8px) scale(.8)}to{opacity:0;transform:translateY(-34px) scale(1.25)}}
+  .note{background:#fff3d6;border-radius:10px;padding:9px 12px;font-size:.9rem;margin:8px 0}
+  .pack{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(91,71,99,.08)}
+  .pack.best{border-color:var(--ink);border-width:3px}
+  .badge{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:2px 10px;font-size:.8rem;margin-bottom:6px}
+  .badge.save{background:var(--wa)}
+  .badge.up{background:var(--accent)}
+  .pack .price{color:var(--accent);font-weight:700}
+  .pack ul{margin:8px 0;padding-right:18px;font-size:.92rem}
+  .pick{width:100%;padding:9px;border:2px solid var(--ink);border-radius:30px;background:var(--card)}
+  #summary{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px;margin-top:22px}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .total{border-top:2px solid var(--line);margin-top:8px;padding-top:8px;font-weight:700;font-size:1.15rem}
+  .fine{font-size:.82rem;padding-right:18px}
+  input[type=text]{width:100%;font:inherit;padding:11px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);color:var(--ink)}
+  .cta{display:block;width:100%;padding:14px;margin-top:10px;border:2px solid var(--ink);border-radius:30px;background:var(--card);font-family:"Secular One","Segoe UI",sans-serif;text-align:center}
+  .cta.send{background:var(--card)}
+  .cta.close{background:var(--wa);border-color:var(--wa);color:#fff}
+  .cta.no{background:var(--red);border-color:var(--red);color:#fff}
+  #objection{border:2px solid var(--red);border-radius:14px;background:var(--card);padding:12px;margin-top:10px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+  blockquote{margin:8px 0;background:var(--card);border-radius:12px;padding:10px 14px;border-right:4px solid var(--lilac)}
+  footer{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px 12px;text-align:center;z-index:3}
+  #barTotal{font-weight:700;margin-bottom:6px}
+  #help{width:100%;max-width:448px;padding:10px;border:2px solid var(--ink);border-radius:30px;background:var(--card);font-weight:700}
+  #sheet{position:fixed;inset:0;z-index:5;background:rgba(60,40,70,.55);display:flex;align-items:flex-end;justify-content:center}
+  #sheet>div{background:var(--card);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:16px}
+  #sheetLead{margin:0 0 8px;font-weight:700;text-align:center}
+  #sheetText{white-space:pre-wrap;max-height:40vh;overflow:auto;background:var(--soft);border-radius:12px;padding:10px;font-size:.9rem}
+  #sheetGo{text-decoration:none;color:#fff;background:var(--wa);border-color:var(--wa)}
+  .must{color:var(--red);font-weight:700;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="bunting" aria-hidden="true"></div>
+<main>
+  <p class="promise">⏱️ תוך 3 דקות יש לך הצעת מחיר</p>
+  <div class="logo"><img src="logo.png" alt="הברדקיה"></div>
+  <h1>מחשבון ימי הולדת!</h1>
+  <p class="sub">דגניה 6, פתח תקווה<br>מספרים לנו מה צריך, ואנחנו מתאימים לכם חגיגה.</p>
+
+  <div class="layout">
+  <nav id="rail" aria-label="ציר השאלות"></nav>
+  <div>
+    <h2>איזו חגיגה תרצו?</h2>
+    <div class="chips" id="venue"></div>
+
+    <div id="fullQuestions">
+    <h2>כמה ילדים מוזמנים?</h2>
+    <div class="note" id="kidsInfo"></div>
+    <div class="row">
+      <div><b>ילדים</b><small>בלי החוגג, כולל אחים</small><small id="extraCost" aria-live="polite"></small></div>
+      <div class="step"><button type="button" data-k="kids" data-d="1" aria-label="עוד ילד">+</button><output id="kids"></output><button type="button" data-k="kids" data-d="-1" aria-label="פחות ילד">−</button></div>
+    </div>
+    <div class="chips" id="kidsUnknown"></div>
+    <label class="row" id="reserveRow"><div><b>שריון מראש ל-5 ילדים נוספים</b><small>190 ₪ במקום 245 ₪. משולם גם אם הגיעו פחות.</small></div><input type="checkbox" id="reserve"></label>
+    <div class="note">המתחם ויום ההולדת מיועדים לגילאי 0–6. בסגירת אירוע פרטי (כל המקום) אפשר להכניס גם ילדים גדולים יותר, בתיאום מראש.</div>
+    <div class="note" id="bigNote">מעל 45 ילדים צריך לתאם עם נציג.</div>
+    <div class="row"><div><b>חוגגים נוספים</b><small>חוגג שני: 200 ₪. מהשלישי: 100 ₪ לכל אחד.</small><small id="moreCost" aria-live="polite"></small></div>
+      <div class="step"><button type="button" data-k="more" data-d="1" aria-label="עוד חוגג">+</button><output id="more"></output><button type="button" data-k="more" data-d="-1" aria-label="פחות חוגג">−</button></div></div>
+
+    <h2>מתי חוגגים?</h2>
+    <div class="chips" id="days"></div>
+    <input type="text" id="date" aria-label="תאריך או טווח תאריכים" placeholder="תאריך או טווח תאריכים (לא חובה)" style="margin-top:8px">
+    <div class="must" id="dayMissing">נא לבחור יום</div>
+    <div class="note" id="dayNote" hidden>לא בטוחים ביום? ממשיכים, והמחיר מחושב לפי ראשון–שישי.</div>
+
+    </div>
+
+    <h2>תוספות שתרצו</h2>
+    <div class="note" id="extrasWait">בחרו כמה ילדים ואיזו חגיגה, ונציג את התוספות והמחירים.</div>
+    <div id="extrasBox" hidden>
+      <div id="extras"></div>
+      <button type="button" class="cta close" id="extrasDone">הציגו לי את החבילה המתאימה</button>
+      <button type="button" class="cta" id="noExtras">לא מעוניין בתוספות</button>
+    </div>
+
+
+    <h2 id="matchTitle">החבילה שמתאימה לכם</h2>
+    <div class="note" id="waiting">ענו על השאלות למעלה, ונציג לכם את החבילה המתאימה והמחיר.</div>
+
+    <div id="result" hidden>
+      <div id="best"></div>
+      <h3>שווה לשקול: לשדרג או לחסוך</h3>
+      <div id="others"></div>
+
+      <div id="summary" aria-live="polite"></div>
+
+      <h2>פרטים (לא חובה)</h2>
+      <input type="text" id="name" placeholder="השם שלכם">
+
+      <button type="button" class="cta send" id="send">📩 שלחו את הצעת המחיר לעצמי</button>
+      <button type="button" class="cta close" id="close">🎉 מעוניינים לסגור</button>
+      <button type="button" class="cta no" id="no">לא מעוניינים / יקר לי</button>
+
+      <div id="objection" hidden>
+        <h3>מה הכי מפריע?</h3>
+        <div class="chips" id="reasons"></div>
+        <div id="answer"></div>
+        <button type="button" class="cta no" id="sendNo" hidden>שלחו לברדקיה</button>
+      </div>
+    </div>
+
+    <div id="memories" hidden>
+      <h2>חגגו אצלנו</h2>
+      <div class="gallery" id="photos"></div>
+      <div id="reviews"></div>
+    </div>
+  </div>
+  </div>
+  <div class="cake" aria-hidden="true"></div>
+</main>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="ההודעה לוואטסאפ" hidden><div>
+  <p id="sheetLead"></p>
+  <div id="sheetText"></div>
+  <a class="cta" id="sheetGo" target="_blank" rel="noopener">פתחו בוואטסאפ ולחצו "שליחה"</a>
+  <button type="button" class="cta" id="sheetClose">חזרה למחשבון</button>
+</div></div>
+
+<footer>
+  <div id="barTotal"></div>
+  <button type="button" id="help">הסתבכתם? 📞 לדבר עם נציג</button>
+</footer>
+
+<script>
+// מספר הוואטסאפ של הברדקיה בפורמט בינלאומי, בלי + ובלי מקפים (לדוגמה 9725XXXXXXXX)
+const PHONE = '';
+// תמונות ופידבקים מאירועים. האזור מוצג רק כשיש כאן תוכן אמיתי.
+const PHOTOS = [];   // {src:'...', alt:'...'}
+const REVIEWS = [];  // {text:'...', name:'...'}
+
+const DAYS = {week:'ראשון–שישי', end:'שבת / חג', unknown:'לא יודע'};
+const VENUES = {room:'חדר יום הולדת VIP\n(המקום פתוח לקהל הרחב)', whole:'סוגרים את כל המקום\nרק האורחים שלכם', roomonly:'חדר בלבד\n(לא מעוניין במשחקייה)', unknown:'לא יודע'};
+const REASONS = {price:'המחיר גבוה לי', date:'התאריך', compare:'משווים מקומות', think:'עוד מתלבטים', other:'משהו אחר'};
+const PACKS = {
+  mini:{name:'אינטימית מצומצמת', included:7, deposit:600, items:[
+    '3 שעות בחדר יום הולדת VIP ובמשחקייה','עד 7 ילדים','מים ופטל חופשי','קשת בלונים לטקס העוגה','הזמנה דיגיטלית ממותגת']},
+  intimate:{name:'חגיגה אינטימית', included:15, deposit:600, items:[
+    '3 שעות בחדר יום הולדת VIP ובמשחקייה','עד 15 ילדים','מים ופטל חופשי','קשת בלונים לטקס העוגה','הזמנה דיגיטלית ממותגת']},
+  deal:{name:'דיל יום הולדת', included:30, deposit:800, items:[
+    '3 שעות בחדר יום הולדת VIP ובמשחקייה','עד 30 ילדים','פיצה: 2 משולשים לכל ילד','מים ופטל חופשי','פינה מקושטת לטקס העוגה','הזמנה דיגיטלית ממותגת','אפשרות ל-10 כוסות קפה ראשונות להורים ב-45 ₪']},
+  private:{name:'חגיגה פרטית, כל המקום שלכם', included:30, deposit:800, items:[
+    '3 שעות, כל המתחם סגור רק לאורחים שלכם','עד 30 ילדים','מים ופטל ללא הגבלה','קשת בלונים לטקס העוגה','הזמנה דיגיטלית ממותגת','צוות זמין לאורך האירוע']},
+  roomonly:{name:'חדר בלבד', included:Infinity, deposit:null, items:[
+    'חדר יום ההולדת שלכם ל-3 שעות','בלי כניסה למשחקייה']}
+};
+
+const state = {day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
+
+const known = v => v!==null && v!=='unknown';
+const roomOnly = () => state.venue==='roomonly';
+const ready = () => roomOnly() || state.day!==null && known(state.kids) && known(state.venue) && state.extrasDone;
+const canPickExtras = () => roomOnly() || known(state.kids) && known(state.venue);
+// חדר VIP: החבילה הגדולה ביותר שמספר המוזמנים כבר מילא, ומעליה 49 ₪ לכל ילד
+// עד 14 מצומצמת, 15–29 אינטימית, 30 ומעלה דיל
+const recommended = () => {
+  if(state.venue==='whole') return 'private';
+  if(state.venue==='roomonly') return 'roomonly';
+  const n = known(state.kids) ? state.kids : 0;
+  return n>=30 ? 'deal' : n>=15 ? 'intimate' : 'mini';
+};
+// אפשרויות נוספות: בחדר VIP רק שדרוגים, בלי חבילה קטנה יותר מהמומלצת
+const alternative = k => k!=='roomonly' && (state.venue!=='room' || PACKS[k].included>=PACKS[recommended()].included);
+const canReserve = p => p==='deal' || p==='private';
+const current = () => state.picked || recommended();
+
+// בחגיגה פרטית המחיר תלוי במועד, ולכן מוצג טווח. את המועד סוגר נציג
+function basePrice(pack, day){
+  const weekend = day==='end';
+  if(pack==='roomonly') return 1000;
+  if(pack==='mini') return 999;
+  if(pack==='intimate') return weekend?1950:1600;
+  if(pack==='deal') return weekend?3100:2750;
+  return 3300;
+}
+const baseTop = (pack, day) => pack==='private' ? 3600 : basePrice(pack, day);
+
+function extrasFor(p){
+  const small = p!=='deal' && p!=='private';
+  return [
+    {id:'activity', name:'הפעלה תואמת גיל', min:1500},
+    {id:'pizza', name:small?'פיצות לילדים (5 מגשים זוגיים)':'פיצות לילדים (שני משולשים לכל ילד)', min:small?225:480},
+    {id:'snacks', name:'שולחן חטיפים', min:p==='roomonly' || state.kids>=23?350:250},
+    {id:'barad', name:'ברד חופשי לילדים (עד 50 כוסות)', min:200},
+    {id:'coffee', name:p==='deal'?'10 כוסות קפה ראשונות להורים':'10 כוסות קפה להורים', min:p==='deal'?45:100},
+    {id:'coffee2', name:'עוד 10 כוסות קפה', min:100, only:'deal'},
+    {id:'cake', name:'עוגת יום הולדת מעוצבת', min:300, max:600},
+    {id:'design', name:'עיצוב קונספט לאירוע', min:1000, max:1500},
+    {id:'catering', name:'קייטרינג חלבי / אוכל למבוגרים', quote:true}
+  ].filter(e => (!e.only || e.only===p) && !(e.id==='pizza' && p==='deal'));
+}
+function calc(pack, day=state.day){
+  // בחדר בלבד אין תוספת לילדים או לחוגגים, רק תוספות שבוחרים
+  const solo = pack==='roomonly';
+  const lines = [];
+  const over = solo ? 0 : Math.max(0, state.kids - PACKS[pack].included);
+  if(state.reserve && canReserve(pack) && over>0){
+    lines.push({name:'שריון 5 ילדים נוספים', min:190});
+    if(over>5) lines.push({name:(over-5)+' ילדים נוספים (49 ₪ לילד)', min:(over-5)*49});
+  } else if(over) lines.push({name:over===1?'ילד נוסף אחד':over+' ילדים נוספים (49 ₪ לילד)', min:over*49});
+  if(state.more && !solo) lines.push({name:'חוגגים נוספים: '+state.more, min:moreCost(state.more)});
+  extrasFor(pack).filter(e => state.extras.has(e.id)).forEach(e => lines.push(e));
+  const min = lines.reduce((t,l)=>t+(l.min||0),0);
+  const max = lines.reduce((t,l)=>t+(l.max||l.min||0),0);
+  return {base:basePrice(pack,day), top:baseTop(pack,day), lines, min, max, quote:lines.some(l=>l.quote)};
+}
+
+// חוגג שני 200 ₪, מהשלישי 100 ₪ לכל אחד
+const moreCost = n => n ? 200+(n-1)*100 : 0;
+const nis = n => n.toLocaleString('en-US')+' ₪';
+const span = (a,b) => a===b ? nis(a) : a.toLocaleString('en-US')+' עד '+nis(b);
+const lineText = l => l.quote ? 'יתואם עם נציג' : span(l.min, l.max||l.min);
+function totalText(r){
+  if(r.base===null) return 'המחיר יתואם עם נציג';
+  return (r.top+r.max>r.base+r.min?'הערכה: ':'סה״כ: ')+span(r.base+r.min, r.top+r.max)+(r.quote?' + קייטרינג':'');
+}
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls) n.className=cls; if(text) n.textContent=text; return n; };
+const btn = (cls, text, click) => { const b=el('button',cls,text); b.type='button'; b.onclick=click; return b; };
+function chips(box, options, value, pick){
+  $(box).replaceChildren(...Object.entries(options).map(([k,v])=>{
+    const b=btn('chip'+(k===value?' on':'')+(k==='unknown'?' dk':''), v, ()=>{ pick(k); render(); if(k==='unknown' && box!=='days') openWhatsApp('unknown'); });
+    b.setAttribute('aria-pressed', k===value); return b;
+  }));
+}
+
+function packCard(key, badge, badgeCls, extra){
+  const card=el('div','pack'+(badgeCls==='best'?' best':''));
+  const ul=el('ul'); PACKS[key].items.forEach(i=>ul.append(el('li','',i)));
+  card.append(el('span','badge '+badgeCls,badge), el('h3','',PACKS[key].name), el('div','price',totalText(calc(key))), ul);
+  const kidLines=calc(key).lines.filter(l=>l.name.includes('ילד'));
+  const extraKids=Math.max(0,state.kids-PACKS[key].included);
+  if(badgeCls==='best' && state.venue==='room' && extraKids) card.insertBefore(el('div','note','המחיר הכי משתלם: '+PACKS[key].name+' עבור '+PACKS[key].included+' ילדים ('+nis(calc(key).base)+'), ועוד '+(extraKids===1?'ילד אחד':extraKids+' ילדים')+' ('+nis(extraKids*49)+').'), ul);
+  else if(kidLines.length) card.insertBefore(el('div','','כולל '+kidLines.map(l=>l.name+': '+nis(l.min)).join(', ')), ul);
+  if(extra) card.append(extra);
+  return card;
+}
+
+// מה שהלקוח צריך לדעת על תשלום לילד, לפי סוג החגיגה
+function kidsInfo(){
+  if(!known(state.venue)) return 'בחרו קודם איזו חגיגה תרצו, ונגיד לכם אם יש תוספת לילד.';
+  if(state.venue==='roomonly') return 'בחדר בלבד המחיר יתואם עם נציג.';
+  const start = state.venue==='whole' ? 'בסגירת כל המקום כלולים עד 30 ילדים.' : 'בחדר VIP המחיר מתחיל ב-7 ילדים.';
+  if(!known(state.kids)) return start+' מעבר לכמות הכלולה: 49 ₪ לילד.';
+  const pack=current(), inc=PACKS[pack].included, over=Math.max(0,state.kids-inc);
+  if(!over) return '✓ '+state.kids+' ילדים: בלי תוספת תשלום ('+PACKS[pack].name+', עד '+inc+' ילדים).';
+  return PACKS[pack].name+': '+inc+' ילדים כלולים, ועוד '+over+' × 49 ₪ = '+nis(over*49)+' תוספת.';
+}
+
+function render(){
+  chips('days', DAYS, state.day, k=>state.day=k);
+  $('dayMissing').hidden = state.day!==null;
+  $('dayNote').hidden = state.day!=='unknown';
+  chips('kidsUnknown', {unknown:'לא יודע כמה ילדים'}, state.kids, ()=>{ state.kids='unknown'; state.reserve=false; });
+  chips('venue', VENUES, state.venue, k=>{ state.venue=k; state.picked=null; });
+
+  const n = known(state.kids), pack=current();
+  $('kids').textContent = n?state.kids:'?';
+  $('more').textContent = state.more;
+  $('moreCost').textContent = state.more?'תוספת '+nis(moreCost(state.more)):'';
+  const over = n && state.kids>PACKS[pack].included;
+  $('kidsInfo').textContent = kidsInfo();
+  $('kidsInfo').hidden = state.venue==='room';
+  $('extraCost').textContent = '';
+  $('reserveRow').hidden = !(n && state.kids>30 && canReserve(pack));
+  $('reserve').checked = state.reserve;
+  $('bigNote').hidden = !(n && state.kids>45);
+
+  $('extrasBox').hidden = !canPickExtras();
+  $('extrasWait').hidden = canPickExtras();
+  if(canPickExtras()){
+  $('extras').replaceChildren(...extrasFor(pack).map(e=>{
+      const row=el('label','row'), txt=el('div'), box=el('input');
+      txt.append(el('b','',e.name), el('small','',lineText(e)));
+      box.type='checkbox'; box.checked=state.extras.has(e.id);
+      box.onchange=()=>{ box.checked?state.extras.add(e.id):state.extras.delete(e.id); render(); };
+      row.append(txt,box); return row;
+    }));
+      $('extrasDone').hidden = !state.extras.size;
+  }
+
+  $('fullQuestions').hidden = roomOnly();
+  $('matchTitle').textContent = roomOnly()?'החדר שלכם':'החבילה שמתאימה לכם';
+  // שדה התאריך נשאר זמין גם כשהשאלות מוסתרות
+  roomOnly() ? $('name').after($('date')) : $('dayMissing').before($('date'));
+  $('result').hidden = !ready();
+  $('waiting').hidden = ready();
+  if(!ready()){ $('barTotal').textContent=!state.venue?'בחרו איזו חגיגה תרצו':state.day===null?'נא לבחור יום':'כמה שאלות קצרות ויש מחיר'; $('waiting').textContent=state.day===null?'נא לבחור יום':'ענו על השאלות למעלה, ונציג לכם את החבילה המתאימה והמחיר.'; rail(); return; }
+
+
+  const r=calc(pack), total=r.base===null?null:r.base+r.min;
+  $('best').replaceChildren(packCard(pack, roomOnly() || (state.picked && state.picked!==recommended())?'✓ הבחירה שלכם':'✓ הכי מתאים לכם', 'best'));
+  $('others').previousElementSibling.hidden = $('others').hidden = roomOnly();
+  $('others').replaceChildren(...Object.keys(PACKS).filter(k=>k!==pack && alternative(k)).map(k=>{
+    const o=calc(k), diff=(total===null||o.base===null)?null:o.base+o.min-total;
+    const badge = diff===null?'אפשרות נוספת':diff<0?'חוסכים '+nis(-diff):diff>0?'שדרוג: '+(o.top>o.base?'החל מעוד ':'עוד ')+nis(diff):'באותו מחיר';
+    return packCard(k, badge, diff<0?'save':'up', btn('pick','לבחור בזה',()=>{ state.picked=k; state.reserve=false; render(); $('best').scrollIntoView({behavior:'smooth'}); }));
+  }));
+
+  const p=PACKS[pack], s=$('summary');
+  const line=(a,b,cls)=>{ const d=el('div','line'+(cls?' '+cls:'')); d.append(el('span','',a), el('span','',b)); return d; };
+  s.replaceChildren(el('h2','','הסיכום שלכם'), line(p.name+' (מחיר בסיס)', r.base===null?'בתיאום':span(r.base,r.top)));
+  r.lines.forEach(l=>s.append(line(l.name, lineText(l))));
+  s.append(line(r.top+r.max>r.base+r.min?'הערכת מחיר כוללת':'מחיר כולל', r.base===null?'בתיאום':span(r.base+r.min,r.top+r.max)+(r.quote?' + קייטרינג':''), 'total'));
+  const ul=el('ul','fine');
+  [p.deposit?'מקדמה לשמירת התאריך: '+nis(p.deposit)+'. היא חלק מהמחיר, והיתרה משולמת ביום האירוע.':'המקדמה תתואם עם נציג.',
+   'ביטול 21 ימים ויותר לפני האירוע: המקדמה חוזרת. פחות מ-21 ימים: לא חוזרת. פחות מ-48 שעות או אי הגעה: מלוא מחיר המסלול.',
+   'תוספות מזמינים עד 7 ימים לפני האירוע.',
+   'המחירים כוללים מע״מ. התאריך נשמר רק אחרי מקדמה ובהתאם לזמינות.'].forEach(t=>ul.append(el('li','',t)));
+  s.append(ul);
+  $('barTotal').textContent=totalText(r);
+  if(!$('objection').hidden) objection();
+  rail();
+}
+
+// מענה להתנגדויות. רק עובדות מהתקנון ומהמחירון, בלי הנחות שלא אושרו.
+function objection(){
+  chips('reasons', REASONS, state.reason, k=>state.reason=k);
+  const box=$('answer'), pack=current(), r=calc(pack);
+  box.replaceChildren(); $('sendNo').hidden=!state.reason;
+  const say=t=>box.append(el('div','note',t));
+  const offer=(text,apply)=>box.append(btn('cta',text,()=>{ apply(); render(); }));
+  if(state.reason==='price'){
+    say(roomOnly()?'שלחו לנו ונציג יחזור אליכם.':'אפשר להתאים את החגיגה לתקציב. הנה מה שמוריד את המחיר:');
+    const total=r.base===null?null:r.base+r.min;
+    Object.keys(PACKS).filter(k=>alternative(k) && !roomOnly()).forEach(k=>{ const o=calc(k); if(k!==pack && total!==null && o.base!==null && o.base+o.min<total)
+      offer('לעבור ל'+PACKS[k].name+': חוסכים '+nis(total-o.base-o.min), ()=>{ state.picked=k; state.reserve=false; }); });
+    if(state.day==='end' && !roomOnly()){ const w=calc(pack,'week'); if(w.base<r.base)
+      offer('לחגוג בראשון–שישי: חוסכים '+nis(r.base-w.base), ()=>state.day='week'); }
+    if(state.extras.size) offer('להסיר את התוספות', ()=>state.extras.clear());
+    if(!roomOnly() && !box.querySelector('button')) say('זו כבר האפשרות המשתלמת ביותר במחשבון. שלחו לנו ונחזור אליכם.');
+  }
+  if(state.reason==='date') say('כתבו למעלה תאריך או טווח תאריכים, ונציג יחזור אליכם עם מה שפנוי.');
+  if(state.reason==='compare') say(roomOnly()?'החדר שלכם ל-3 שעות מלאות.':'כשמשווים, כדאי לבדוק: 3 שעות מלאות, מתחם לגילאי 0–6 עם טרמפולינות, בריכת ספוגים ונינג׳ה, והזמנה דיגיטלית ממותגת לחוגג.');
+  if(state.reason==='think') say('המקדמה חוזרת במלואה בביטול 21 ימים ויותר לפני האירוע.');
+  if(state.reason==='other') say('נשמח לשמוע. שלחו לנו ונציג יחזור אליכם בטלפון.');
+}
+
+const OPENING = {
+  rep:'היי, אשמח שנציג יתקשר אליי לגבי יום הולדת 🎈',
+  unknown:'היי, אני עוד לא בטוח בפרטים של יום ההולדת. אשמח שנציג יתקשר אליי 🎈',
+  close:'היי, אנחנו מעוניינים לסגור יום הולדת! 🎉 אשמח שנציג יתקשר אליי',
+  quote:'הצעת המחיר שלי ליום הולדת בברדקיה 🎈',
+  no:'היי, ראינו את ההצעה ליום הולדת ואנחנו לא סוגרים כרגע'
+};
+function message(type){
+  const out=[OPENING[type]];
+  const name=$('name').value.trim(), date=$('date').value.trim();
+  if(type==='no' && state.reason) out.push('הסיבה: '+REASONS[state.reason]);
+  if(name) out.push('שם: '+name);
+  if(date) out.push('תאריך: '+date);
+  if(state.day && !roomOnly()) out.push('מתי: '+DAYS[state.day]+(state.day==='unknown'?' (המחיר לפי ראשון–שישי)':''));
+  if(state.kids!==null && !roomOnly()) out.push('ילדים: '+(state.kids==='unknown'?'לא יודע':state.kids));
+  if(!ready()) return out.join('\n');
+  const pack=current(), r=calc(pack);
+  out.push('חבילה: '+PACKS[pack].name);
+  if(type==='quote') out.push('', 'מה כלול בחבילה:', ...PACKS[pack].items.map(i=>'✔ '+i), '');
+  out.push('מחיר בסיס: '+(r.base===null?'בתיאום עם נציג':span(r.base,r.top)));
+  r.lines.forEach(l=>out.push('• '+l.name+': '+lineText(l)));
+  out.push(totalText(r));
+  if(type==='quote') out.push('', PACKS[pack].deposit?'מקדמה לשמירת התאריך: '+nis(PACKS[pack].deposit):'המקדמה תתואם עם נציג', 'המחירים כוללים מע״מ. התאריך נשמר רק אחרי מקדמה ובהתאם לזמינות.');
+  return out.join('\n');
+}
+// ההצעה לעצמי נפתחת בלי מספר (הלקוח בוחר את הצ'אט של עצמו). כל השאר נשלח לברדקיה.
+function openWhatsApp(type){
+  const text=message(type), mine=type==='quote';
+  $('sheetLead').textContent = mine?'בוואטסאפ בחרו את הצ׳אט עם עצמכם':type==='unknown'?'לא בטוחים? אין בעיה, נתקשר ונעזור':'ההודעה לברדקיה';
+  $('sheetText').textContent=text;
+  $('sheetGo').href='https://wa.me/'+(mine?'':PHONE)+'?text='+encodeURIComponent(text);
+  $('sheet').hidden=false;
+}
+
+// ציר השאלות
+const STEPS=[['חגיגה','venue'],['ילדים','kids'],['מתי','days'],['תוספות','extrasDone'],['התאמה','matchTitle'],['הצעה','summary']];
+function rail(){
+  let now = !state.venue?0 : state.kids===null?1 : state.day===null?2 : 3;
+  if(ready()){
+    now = 4;
+    if($('summary').getBoundingClientRect().top<innerHeight*.55) now=5;
+  }
+  const steps = roomOnly() ? [['חגיגה','venue'],['תוספות','extrasDone'],['הצעה','summary']] : STEPS;
+  if(roomOnly()) now = $('summary').getBoundingClientRect().top<innerHeight*.55 ? 2 : 1;
+  $('rail').replaceChildren(...steps.map(([label,id],i)=>{
+    const done=i<now;
+    const b=btn(done?'done':i===now?'now':'', '', ()=>{ const t=$(id); if(!t.closest('[hidden]')) t.scrollIntoView({behavior:'smooth',block:'center'}); else $('extrasWait').scrollIntoView({behavior:'smooth',block:'center'}); });
+    b.append(el('i','',done?'✓':String(i+1)), el('span','',label));
+    return b;
+  }));
+}
+
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k, d=Number(b.dataset.d), before=state.more;
+  if(k==='more') state.more=Math.min(3,Math.max(0,state.more+d));
+  else {
+    state.kids = known(state.kids) ? Math.min(60,Math.max(1,state.kids+d)) : state.venue==='whole' ? 30 : 7;
+    state.picked=null;
+    if(state.kids<=30) state.reserve=false;
+  }
+  render();
+  // הקפצה של התוספת באותה שורה
+  const added = d!==1 ? 0 : k==='more' ? moreCost(state.more)-moreCost(before) : state.venue!=='room' && state.kids>PACKS[current()].included ? 49 : 0;
+  if(added){
+    const pop=el('span','pop','+'+added+' ₪'); pop.dir='ltr'; b.closest('.row').append(pop); setTimeout(()=>pop.remove(),1000);
+  }
+});
+$('reserve').onchange=e=>{ state.reserve=e.target.checked; render(); };
+function showMatch(){ state.extrasDone=true; render(); $(ready()?'matchTitle':'days').scrollIntoView({behavior:'smooth'}); }
+$('extrasDone').onclick=showMatch;
+$('noExtras').onclick=()=>{ state.extras.clear(); showMatch(); };
+$('send').onclick=()=>openWhatsApp('quote');
+$('close').onclick=()=>openWhatsApp('close');
+$('no').onclick=()=>{ $('objection').hidden=false; objection(); $('objection').scrollIntoView({behavior:'smooth',block:'center'}); };
+$('sendNo').onclick=()=>openWhatsApp('no');
+$('help').onclick=()=>openWhatsApp('rep');
+$('sheetClose').onclick=()=>$('sheet').hidden=true;
+
+if(PHOTOS.length||REVIEWS.length){
+  $('memories').hidden=false;
+  PHOTOS.forEach(p=>{ const i=el('img'); i.src=p.src; i.alt=p.alt||''; i.loading='lazy'; $('photos').append(i); });
+  REVIEWS.forEach(v=>{ const q=el('blockquote','',v.text); if(v.name) q.append(el('br'), el('b','',v.name)); $('reviews').append(q); });
+}
+addEventListener('scroll',rail,{passive:true});
+render();
+</script>
+</body>
+</html>
