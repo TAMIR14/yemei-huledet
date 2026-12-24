@@ -219,7 +219,7 @@ const AGES = {1:'1', 2:'2', 3:'3', 4:'4', 5:'5', 6:'6'};
 // בלי גיל לא ממשיכים בשאלות. מגיל 5 רק סגירת כל המקום
 const blocked = () => !state.age;
 const isOlder = () => Number(state.age)>=5;
-const state = {age:null, day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
+const state = {age:'1', day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
 
 const known = v => v!==null && v!=='unknown';
 const roomOnly = () => state.venue==='roomonly';
