@@ -91,6 +91,8 @@
   #sheetGo{text-decoration:none;color:#fff;background:var(--wa);border-color:var(--wa)}
   .must{color:var(--red);font-weight:700;text-align:center;margin-top:6px}
   .skip{display:none!important}
+  #age{display:flex;flex-wrap:nowrap;justify-content:center;gap:7px}
+  #age>*{flex:0 0 38px;width:38px;min-width:0;height:38px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -104,8 +106,14 @@
   <div class="layout">
   <nav id="rail" aria-label="ציר השאלות"></nav>
   <div>
+    <h2>בן כמה החוגג/ת?</h2>
+    <div class="chips" id="age"></div>
+
+    <div id="venueBlock">
     <h2>איזו חגיגה תרצו?</h2>
+    <div class="note" id="ageNote" hidden>לגילאי 5 עד 6 החגיגה היא אירוע פרטי, בסגירת כל המקום.</div>
     <div class="chips" id="venue"></div>
+    </div>
 
     <div id="fullQuestions">
     <h2>כמה ילדים מוזמנים?</h2>
@@ -117,7 +125,7 @@
     <div class="chips" id="kidsUnknown"></div>
     <div id="smallBox" hidden><div class="note">לקבוצה של עד 6 ילדים נתאים לכם מסלול בטלפון.</div><button type="button" class="cta close" id="smallSend">שלחו לנו ונחזור אליכם</button></div>
     <label class="row" id="reserveRow"><div><b>שריון מראש ל-5 ילדים נוספים</b><small>190 ₪ במקום 245 ₪. משולם גם אם הגיעו פחות.</small></div><input type="checkbox" id="reserve"></label>
-    <div class="note">המתחם ויום ההולדת מיועדים לגילאי 0–6. בסגירת אירוע פרטי (כל המקום) אפשר להכניס גם ילדים גדולים יותר, בתיאום מראש.</div>
+    <div class="note">המתחם ויום ההולדת מיועדים לגילאי 0 עד 6. בסגירת אירוע פרטי (כל המקום) אפשר להכניס גם ילדים גדולים יותר, בתיאום מראש.</div>
     <div class="note" id="bigNote">מעל 45 ילדים צריך לתאם עם נציג.</div>
     <div class="row" id="moreRow"><div><b>חוגגים נוספים</b><small>חוגג שני: 200 ₪. מהשלישי: 100 ₪ לכל אחד.</small><small id="moreCost" aria-live="polite"></small></div>
       <div class="step"><button type="button" data-k="more" data-d="1" aria-label="עוד חוגג">+</button><output id="more"></output><button type="button" data-k="more" data-d="-1" aria-label="פחות חוגג">−</button></div></div>
@@ -207,12 +215,16 @@ const PACKS = {
     'חדר יום ההולדת שלכם ל-3 שעות','בלי כניסה למשחקייה']}
 };
 
-const state = {day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
+const AGES = {1:'1', 2:'2', 3:'3', 4:'4', 5:'5', 6:'6'};
+// בלי גיל לא ממשיכים בשאלות. מגיל 5 רק סגירת כל המקום
+const blocked = () => !state.age;
+const isOlder = () => Number(state.age)>=5;
+const state = {age:null, day:null, kids:null, venue:null, extrasDone:false, picked:null, more:0, reserve:false, extras:new Set(), reason:null};
 
 const known = v => v!==null && v!=='unknown';
 const roomOnly = () => state.venue==='roomonly';
-const ready = () => !tooSmall() && (roomOnly() || state.day!==null && known(state.kids) && known(state.venue) && state.extrasDone);
-const canPickExtras = () => !tooSmall() && (roomOnly() || known(state.kids) && known(state.venue));
+const ready = () => !blocked() && !tooSmall() && (roomOnly() || state.day!==null && known(state.kids) && known(state.venue) && state.extrasDone);
+const canPickExtras = () => !blocked() && !tooSmall() && (roomOnly() || known(state.kids) && known(state.venue));
 // חדר VIP: עד SMALL ילדים נציג מתאים מסלול בטלפון, עד 29 אינטימית, 30 ומעלה דיל
 const SMALL = 6;
 const tooSmall = () => state.venue==='room' && typeof state.kids==='number' && state.kids<=SMALL;
@@ -222,7 +234,7 @@ const recommended = () => {
   return known(state.kids) && state.kids>=30 ? 'deal' : 'intimate';
 };
 // אפשרויות נוספות: בחדר VIP רק שדרוגים, בלי חבילה קטנה יותר מהמומלצת
-const alternative = k => k!=='roomonly' && (state.venue!=='room' || PACKS[k].included>=PACKS[recommended()].included);
+const alternative = k => k!=='roomonly' && (!isOlder() || k==='private') && (state.venue!=='room' || PACKS[k].included>=PACKS[recommended()].included);
 const canReserve = p => p==='deal' || p==='private';
 const current = () => state.picked || recommended();
 
@@ -317,12 +329,18 @@ function skipRest(on){
 
 function render(){
   $('smallBox').hidden = !tooSmall();
-  skipRest(tooSmall());
+  skipRest(tooSmall() || blocked());
   chips('days', DAYS, state.day, k=>state.day=k);
   $('dayMissing').hidden = state.day!==null;
   $('dayNote').hidden = state.day!=='unknown';
   chips('kidsUnknown', {unknown:'לא יודע כמה ילדים'}, state.kids, ()=>{ state.kids='unknown'; state.reserve=false; });
-  chips('venue', VENUES, state.venue, k=>{ state.venue=k; state.picked=null; });
+  chips('age', AGES, state.age, k=>{
+    state.age=k; state.picked=null;
+    if(isOlder()) state.venue='whole';
+  });
+  chips('venue', isOlder() ? {whole:VENUES.whole} : VENUES, state.venue, k=>{ state.venue=k; state.picked=null; });
+  $('venueBlock').hidden = blocked();
+  $('ageNote').hidden = !isOlder();
 
   const n = known(state.kids), pack=current();
   $('kids').textContent = n?state.kids:'?';
@@ -349,12 +367,13 @@ function render(){
       $('extrasDone').hidden = !state.extras.size;
   }
 
-  $('fullQuestions').hidden = roomOnly();
+  $('fullQuestions').hidden = blocked() || roomOnly();
   $('matchTitle').textContent = roomOnly()?'החדר שלכם':'החבילה שמתאימה לכם';
   // שדה התאריך נשאר זמין גם כשהשאלות מוסתרות
   roomOnly() ? $('name').after($('date')) : $('dayMissing').before($('date'));
   $('result').hidden = !ready();
   $('waiting').hidden = ready();
+  if(blocked()){ $('barTotal').textContent='בן כמה החוגג/ת?'; rail(); return; }
   if(tooSmall()){ $('barTotal').textContent='נתאים לכם מסלול בטלפון'; rail(); return; }
   if(!ready()){ $('barTotal').textContent=!state.venue?'בחרו איזו חגיגה תרצו':state.day===null?'נא לבחור יום':'כמה שאלות קצרות ויש מחיר'; $('waiting').textContent=state.day===null?'נא לבחור יום':'ענו על השאלות למעלה, ונציג לכם את החבילה המתאימה והמחיר.'; rail(); return; }
 
@@ -422,6 +441,7 @@ function message(type){
   const field=(label,value)=>{ if(value) out.push(label+': '+value); };
   out.push('', 'מה שמילאתי:');
   field('שם', name);
+  field('גיל החוגג', state.age && AGES[state.age]);
   field('סוג חגיגה', state.venue && VENUES[state.venue].replace('\n',' '));
   if(!roomOnly()){
     field('ילדים מוזמנים', state.kids===null?'':state.kids==='unknown'?'לא יודע':String(state.kids));
@@ -431,7 +451,7 @@ function message(type){
     }
   }
   field('תאריך', date);
-  if(!tooSmall()){
+  if(!tooSmall() && !blocked()){
     const picked=extrasFor(current()).filter(e=>state.extras.has(e.id)).map(e=>e.name);
     field('תוספות', picked.length?picked.join(', '):state.extrasDone?'בלי תוספות':'');
   }
@@ -456,17 +476,17 @@ function openWhatsApp(type){
 }
 
 // ציר השאלות
-const STEPS=[['חגיגה','venue'],['ילדים','kids'],['מתי','days'],['תוספות','extrasDone'],['התאמה','matchTitle'],['הצעה','summary']];
+const STEPS=[['גיל','age'],['חגיגה','venue'],['ילדים','kids'],['מתי','days'],['תוספות','extrasDone'],['התאמה','matchTitle'],['הצעה','summary']];
 function rail(){
-  let now = !state.venue?0 : state.kids===null?1 : state.day===null?2 : 3;
+  let now = !state.age?0 : !state.venue?1 : state.kids===null?2 : state.day===null?3 : 4;
   if(ready()){
-    now = 4;
-    if($('summary').getBoundingClientRect().top<innerHeight*.55) now=5;
+    now = 5;
+    if($('summary').getBoundingClientRect().top<innerHeight*.55) now=6;
   }
-  const steps = roomOnly() ? [['חגיגה','venue'],['תוספות','extrasDone'],['הצעה','summary']] : STEPS;
-  if(roomOnly()) now = $('summary').getBoundingClientRect().top<innerHeight*.55 ? 2 : 1;
-  if(tooSmall()) now = 1;
-  $('rail').replaceChildren(...(tooSmall()?STEPS.slice(0,2):steps).map(([label,id],i)=>{
+  const steps = roomOnly() ? [['גיל','age'],['חגיגה','venue'],['תוספות','extrasDone'],['הצעה','summary']] : STEPS;
+  if(roomOnly()) now = $('summary').getBoundingClientRect().top<innerHeight*.55 ? 3 : 2;
+  if(tooSmall()) now = 2;
+  $('rail').replaceChildren(...(tooSmall()?STEPS.slice(0,3):steps).map(([label,id],i)=>{
     const done=i<now;
     const b=btn(done?'done':i===now?'now':'', '', ()=>{ const t=$(id); if(!t.closest('[hidden]')) t.scrollIntoView({behavior:'smooth',block:'center'}); else $('extrasWait').scrollIntoView({behavior:'smooth',block:'center'}); });
     b.append(el('i','',done?'✓':String(i+1)), el('span','',label));
